@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private, browser-only password strength learning tool.">
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <header class="intro">
+      <p class="eyebrow">CYBERSECURITY LEARNING TOOL</p>
+      <h1>Password strength checker</h1>
+      <p class="subtitle">
+        Explore what makes a password harder to guess. Your password stays in this browser.
+      </p>
+    </header>
+
+    <section aria-labelledby="checker-heading">
+      <h2 id="checker-heading" class="visually-hidden">Check a password</h2>
+
+      <label for="password">Try a password</label>
+      <div class="input-row">
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter a password to check"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-describedby="privacy-note strength-message"
+        >
+        <button id="toggle-visibility" class="secondary-button" type="button" aria-pressed="false">
+          Show
+        </button>
+      </div>
+      <p id="privacy-note" class="privacy-note">
+        🔒 Checked on your device only. This app doesn’t send or save your password.
+      </p>
+
+      <div class="strength-area">
+        <div class="strength-heading">
+          <span>Strength</span>
+          <span id="strength-label">Not checked</span>
+        </div>
+        <div
+          id="strength-meter"
+          class="meter"
+          role="progressbar"
+          aria-label="Password strength"
+          aria-valuemin="0"
+          aria-valuemax="5"
+          aria-valuenow="0"
+        >
+          <div id="meter-fill" class="meter-fill"></div>
+        </div>
+        <p id="strength-message" class="strength-message" aria-live="polite">
+          Enter a password to see feedback.
+        </p>
+      </div>
+
+      <section class="recommendations" aria-labelledby="recommendations-heading">
+        <h2 id="recommendations-heading">Security recommendations</h2>
+        <ul id="recommendation-list">
+          <li class="pending">Use at least 16 characters for an important account.</li>
+          <li class="pending">Prefer a unique password or a memorable passphrase.</li>
+          <li class="pending">Avoid common words, predictable sequences, and repeated characters.</li>
+        </ul>
+      </section>
+
+      <button id="clear-button" class="clear-button" type="button">Clear password</button>
+    </section>
+
+    <footer>
+      <p>This checker uses simple, local rules. It does not compare passwords against breach databases.</p>
+    </footer>
+  </main>
+</body>
+</html>

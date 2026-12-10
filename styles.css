@@ -1,0 +1,254 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f2f5fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --muted: #64708a;
+  --border: #dce3ef;
+  --accent: #5548d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 18px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 10% 5%, #e4e9ff 0, transparent 38%),
+    #f2f5fb;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.card {
+  width: min(100%, 620px);
+  padding: clamp(24px, 6vw, 48px);
+  border: 1px solid #e6eaf2;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(34 47 82 / 10%);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.subtitle {
+  max-width: 48ch;
+  margin: 14px 0 30px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+label,
+.strength-heading {
+  font-weight: 700;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: #172033;
+  background: #fbfcff;
+  outline: none;
+}
+
+input:focus,
+button:focus-visible {
+  outline: 3px solid rgb(85 72 217 / 25%);
+  outline-offset: 2px;
+}
+
+.secondary-button,
+.clear-button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: #343d52;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondary-button {
+  min-width: 76px;
+  padding: 0 14px;
+}
+
+.privacy-note {
+  margin: 11px 0 27px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.strength-area {
+  padding: 18px;
+  border: 1px solid #edf0f6;
+  border-radius: 13px;
+  background: #fafbfe;
+}
+
+.strength-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.94rem;
+}
+
+#strength-label {
+  color: var(--muted);
+}
+
+.meter {
+  height: 9px;
+  margin-top: 13px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e7eaf1;
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #8b93a5;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.strength-message {
+  min-height: 1.4em;
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.recommendations {
+  margin-top: 27px;
+}
+
+.recommendations h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.recommendations ul {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recommendations li {
+  position: relative;
+  padding-left: 28px;
+  color: #46516a;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.recommendations li::before {
+  position: absolute;
+  left: 0;
+  content: "○";
+  color: #929bb0;
+  font-weight: 800;
+}
+
+.recommendations li.done::before {
+  content: "✓";
+  color: #14804a;
+}
+
+.clear-button {
+  margin-top: 25px;
+  padding: 10px 14px;
+}
+
+.clear-button:hover,
+.secondary-button:hover {
+  background: #f6f7fb;
+}
+
+footer {
+  margin-top: 24px;
+  border-top: 1px solid #edf0f6;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+footer p {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .input-row {
+    flex-wrap: wrap;
+  }
+
+  input {
+    flex-basis: 100%;
+  }
+
+  .secondary-button {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
